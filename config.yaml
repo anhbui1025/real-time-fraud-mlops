@@ -1,0 +1,15 @@
+kafka:
+  bootstrap_servers: broker:29092
+  input_topic: transactions.raw
+  output_topic: fraud.predictions
+model:
+  path: /app/artifacts/fraud_model.joblib
+  threshold_path: /app/artifacts/model_metadata.json
+  test_size: 0.2
+  random_state: 42
+mlflow:
+  tracking_uri: http://mlflow:5500
+  experiment_name: real-time-fraud-detection
+features:
+  high_risk_merchants: [QuickCash, GlobalDigital, FastMoneyX]
+

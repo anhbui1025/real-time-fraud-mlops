@@ -1,0 +1,18 @@
+services:
+  spark-features:
+    image: bitnami/spark:3.5
+    depends_on: [broker]
+    env_file: .env
+    environment:
+      FEATURE_OUTPUT_PATH: /app/data/stream_features
+      CHECKPOINT_PATH: /app/data/checkpoints/features
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+    working_dir: /app
+    command:
+      - spark-submit
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.4
+      - /app/src/streaming/spark_job.py
+

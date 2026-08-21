@@ -1,0 +1,18 @@
+{
+  "dataset_rows": 50000,
+  "training_rows": 40000,
+  "pr_auc": 0.5047589667137152,
+  "roc_auc": 0.9244298658200394,
+  "precision": 0.625,
+  "recall": 0.6451612903225806,
+  "f1": 0.6349206349206349,
+  "test_rows": 10000,
+  "test_fraud_cases": 124,
+  "threshold": 0.410820871591568,
+  "confusion_matrix": {
+    "true_negative": 9828,
+    "false_positive": 48,
+    "false_negative": 44,
+    "true_positive": 80
+  }
+}
